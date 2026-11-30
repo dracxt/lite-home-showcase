@@ -1,0 +1,84 @@
+<h1 align="center">Lite Home</h1>
+<p align="center"><b>A fast, calm home screen for Android TV and Google TV</b></p>
+
+Lite Home is a lightweight launcher for Android TV and Google TV. It replaces the stock home screen with something quicker and cleaner that is fully usable with a TV remote, and the whole app is a 1.3 MB download. This page covers its features, architecture and engineering decisions; the source code is private.
+
+---
+
+## Screenshots
+
+| Default home | Spotlight | Glass |
+|:---:|:---:|:---:|
+| <img src="images/home_default.png" width="320" alt="Default home layout" /> | <img src="images/home_spotlight.png" width="320" alt="Spotlight layout" /> | <img src="images/home_glass.png" width="320" alt="Glass layout" /> |
+
+| Calm | Inputs panel | Settings |
+|:---:|:---:|:---:|
+| <img src="images/home_calm.png" width="320" alt="Calm layout" /> | <img src="images/inputs.png" width="320" alt="Inputs panel" /> | <img src="images/settings.png" width="320" alt="Settings" /> |
+
+| Home rows settings |
+|:---:|
+| <img src="images/settings_home_rows.png" width="320" alt="Home rows settings" /> |
+
+---
+
+## Features
+
+- **Four home layouts:** Default, Spotlight, Glass and Calm, each designed for viewing from the sofa.
+- **Continue Watching:** a row built from the Android TV Watch Next system, plus recently played media from any app.
+- **Favourites and app groups:** pin favourite apps, create your own groups, reorder or hide rows, and sort the app list.
+- **Tile menu:** hold OK on any app to move it, add it to favourites or a group, hide it, lock it, open its info or uninstall it.
+- **TV inputs panel:** switch between HDMI and other inputs in one step, with connected inputs shown first.
+- **Parental lock:** a PIN, stored salted and hashed, protects chosen apps.
+- **Wallpapers:** built-in wallpapers, your own image, or a photo slideshow from a chosen folder.
+- **At a glance:** the clock, Wi-Fi and Bluetooth status, and optional local weather.
+- **Personalisation:** light or dark theme, focus colour, and when app names are shown.
+- **Backup and restore:** save the whole setup to a file and restore it after a reset or on another TV.
+
+---
+
+## Architecture
+
+**Presentation**
+- Jetpack Compose for TV with focus-driven layouts made for D-pad navigation
+- Shared components and motion tokens behind four interchangeable home layouts
+
+**Data**
+- Repositories for installed apps, groups, TV inputs, Watch Next, wallpapers, weather and settings
+- Local settings persistence and JSON backup and restore
+
+**System integration**
+- Registered as a HOME and LEANBACK launcher
+- Android TV Provider for Watch Next and TV input listings
+- An optional media-session listener remembers what is playing (with the user's permission)
+- An accessibility service that lets the remote's Home button open Lite Home
+
+| Area | Choice |
+|---|---|
+| Language | Kotlin |
+| UI | Jetpack Compose for TV |
+| Platform APIs | TvContract (Watch Next, TV inputs), MediaSessionManager, PackageManager |
+| Storage | Local preferences, JSON backup through the Storage Access Framework |
+| Performance | Baseline profiles, R8 minification and resource shrinking |
+| Size | 1.3 MB release APK |
+
+---
+
+## Engineering highlights
+
+**Built for low-memory TVs.** Budget TVs have little RAM, so Lite Home keeps its dependencies minimal, loads artwork lazily at the size it is drawn, and ships baseline profiles so the home screen is quick from a cold start.
+
+**Remote-first interaction.** Every action is reachable with the D-pad and OK button. Moving a tile, opening its menu and entering a PIN were all designed as remote-control interactions, not adapted from touch.
+
+**Uses the platform's own signals.** Continue Watching combines the system Watch Next channel with active media sessions, so it works with streaming apps that publish to Android TV without depending on any one of them.
+
+**Privacy by design.** No account, no analytics and no server. The parental PIN is never stored in plain text, and the media listener reads only what apps announce as playing, never notification content.
+
+**Designed before it was built.** The design system, every home layout, the settings, the tile menu and the empty and error states were mocked up and refined first, then built to match.
+
+---
+
+## About
+
+Designed and built by **Matt**.
+
+[Profile](https://github.com/dracxt)
