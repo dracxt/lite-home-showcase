@@ -1,7 +1,7 @@
 <h1 align="center">Lite Home</h1>
 <p align="center"><b>A fast, calm home screen for Android TV and Google TV</b></p>
 
-Lite Home is a lightweight launcher for Android TV and Google TV. It replaces the stock home screen with something quicker and cleaner that is fully usable with a TV remote, and the whole app is a 1.3 MB download. This page covers its features, architecture and engineering decisions; the source code is private.
+Lite Home is a lightweight launcher for Android TV and Google TV. It replaces the stock home screen with something quicker and cleaner that is fully usable with a TV remote, and the whole app is a 1.3 MB download. This page covers its features, architecture and engineering decisions.
 
 ---
 
