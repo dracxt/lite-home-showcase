@@ -5,6 +5,20 @@ Lite Home is a lightweight launcher for Android TV and Google TV. It replaces th
 
 ---
 
+## Download
+
+**[Download the latest version](https://github.com/dracxt/lite-home-showcase/releases/latest)** (APK, Android 8.0 or newer)
+
+1. Download the `LiteHome-x.y.z.apk` file from the latest release, or open that page on the TV with an app such as Downloader.
+2. Allow installs from that app when Android asks.
+3. On Google TV, turn on *Lite Home* in Settings › Accessibility so the Home button opens Lite Home.
+
+Lite Home then keeps itself up to date from these releases (Settings › About › Updates). Every update is checked before it installs: it must be Lite Home, newer, and signed with the same key.
+
+Works on Android TV and Google TV. On Fire TV it runs as an app, but Fire OS doesn't let it replace the home screen, and Fire TV devices running Vega OS can't install it.
+
+---
+
 ## Screenshots
 
 | Default home | Spotlight | Glass |
@@ -24,7 +38,7 @@ Lite Home is a lightweight launcher for Android TV and Google TV. It replaces th
 ## Features
 
 - **Four home layouts:** Default, Spotlight, Glass and Calm, each designed for viewing from the sofa.
-- **Continue Watching:** a row built from the Android TV Watch Next system, plus recently played media from any app.
+- **Continue Watching:** a row built from the Android TV Watch Next system, app channels, and recently played media from apps that report what is playing.
 - **Favourites and app groups:** pin favourite apps, create your own groups, reorder or hide rows, and sort the app list.
 - **Tile menu:** hold OK on any app to move it, add it to favourites or a group, hide it, lock it, open its info or uninstall it.
 - **TV inputs panel:** switch between HDMI and other inputs in one step, with connected inputs shown first.
@@ -32,7 +46,8 @@ Lite Home is a lightweight launcher for Android TV and Google TV. It replaces th
 - **Wallpapers:** built-in wallpapers, your own image, or a photo slideshow from a chosen folder.
 - **At a glance:** the clock, Wi-Fi and Bluetooth status, and optional local weather.
 - **Personalisation:** light or dark theme, focus colour, and when app names are shown.
-- **Backup and restore:** save the whole setup to a file and restore it after a reset or on another TV.
+- **Backup and restore:** save the whole setup to a file in Downloads and restore it after a reset or on another TV.
+- **Updates:** checks for new releases once a day and installs them after verifying them.
 
 ---
 
@@ -57,7 +72,7 @@ Lite Home is a lightweight launcher for Android TV and Google TV. It replaces th
 | Language | Kotlin |
 | UI | Jetpack Compose for TV |
 | Platform APIs | TvContract (Watch Next, TV inputs), MediaSessionManager, PackageManager |
-| Storage | Local preferences, JSON backup through the Storage Access Framework |
+| Storage | Local preferences, JSON backup saved to Downloads (Google TV has no file picker) |
 | Performance | Baseline profiles, R8 minification and resource shrinking |
 | Size | 1.3 MB release APK |
 
@@ -71,7 +86,7 @@ Lite Home is a lightweight launcher for Android TV and Google TV. It replaces th
 
 **Uses the platform's own signals.** Continue Watching combines the system Watch Next channel with active media sessions, so it works with streaming apps that publish to Android TV without depending on any one of them.
 
-**Privacy by design.** No account, no analytics and no server. The parental PIN is never stored in plain text, and the media listener reads only what apps announce as playing, never notification content.
+**Privacy by design.** No account, no analytics and no server of its own. It only connects to GitHub to check for updates and, if weather is on, to Open-Meteo for the forecast. The parental PIN is never stored in plain text, and the media listener reads only what apps announce as playing, never notification content.
 
 **Designed before it was built.** The design system, every home layout, the settings, the tile menu and the empty and error states were mocked up and refined first, then built to match.
 
