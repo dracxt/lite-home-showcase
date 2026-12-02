@@ -9,7 +9,9 @@ Lite Home is a lightweight launcher for Android TV and Google TV. It replaces th
 
 **[Download the latest version](https://github.com/dracxt/lite-home-showcase/releases/latest)** (APK, Android 8.0 or newer)
 
-1. Download the `LiteHome-x.y.z.apk` file from the latest release, or open that page on the TV with an app such as Downloader.
+**On your TV:** open the **Downloader** app and enter code **`6881848`**. It always downloads the latest Lite Home.
+
+1. Download the `LiteHome-x.y.z.apk` file from the latest release, or use the Downloader code above.
 2. Allow installs from that app when Android asks.
 3. On Google TV, turn on *Lite Home* in Settings › Accessibility so the Home button opens Lite Home.
 
