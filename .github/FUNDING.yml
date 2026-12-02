@@ -1,0 +1,9 @@
+# Adds the "Sponsor" button at the top of this repository.
+# Uncomment a line and put your username in once that account exists (GitHub shows up to 4 platforms + 4 custom links).
+# The button also needs Settings > General > Features > Sponsorships turned on for this repo.
+
+github: dracxt                # GitHub Sponsors (approved)
+# ko_fi: dracxt               # ko-fi.com/dracxt (off until PayPal can receive payments)
+# patreon: YOUR_NAME          # patreon.com/YOUR_NAME
+# liberapay: YOUR_NAME        # liberapay.com/YOUR_NAME
+# custom: ["https://example.com/your-page"]
