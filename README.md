@@ -39,13 +39,14 @@ Works on Android TV and Google TV. On Fire TV it runs as an app, but Fire OS doe
 
 ## Features
 
-- **Four home layouts:** Default, Spotlight, Glass and Calm, each designed for viewing from the sofa.
+- **Five home layouts:** Default, Spotlight, Glass, Calm and Cinema, each designed for viewing from the sofa.
+- **Cinema:** full-screen backdrops of films and shows from TMDB, with title logos, ratings, genres and picks based on what you watch. More info shows the plot, cast and where the title streams in your country, with buttons to open Netflix or Prime Video (or get them from the Play Store) and watch the trailer on YouTube. Needs a free TMDB API key from themoviedb.org.
 - **Continue Watching:** a row built from the Android TV Watch Next system, app channels, and recently played media from apps that report what is playing.
 - **Favourites and app groups:** pin favourite apps, create your own groups, reorder or hide rows, and sort the app list.
 - **Tile menu:** hold OK on any app to move it, add it to favourites or a group, hide it, lock it, open its info or uninstall it.
 - **TV inputs panel:** switch between HDMI and other inputs in one step, with connected inputs shown first.
 - **Parental lock:** a PIN, stored salted and hashed, protects chosen apps.
-- **Wallpapers:** built-in wallpapers, your own image, or a photo slideshow from a chosen folder.
+- **Wallpapers:** built-in wallpapers, your own image, a photo slideshow from a chosen folder, or film and show backdrops from TMDB.
 - **At a glance:** the clock, Wi-Fi and Bluetooth status, and optional local weather.
 - **Personalisation:** light or dark theme, focus colour, and when app names are shown.
 - **Backup and restore:** save the whole setup to a file in Downloads and restore it after a reset or on another TV.
@@ -57,10 +58,10 @@ Works on Android TV and Google TV. On Fire TV it runs as an app, but Fire OS doe
 
 **Presentation**
 - Jetpack Compose for TV with focus-driven layouts made for D-pad navigation
-- Shared components and motion tokens behind four interchangeable home layouts
+- Shared components and motion tokens behind five interchangeable home layouts
 
 **Data**
-- Repositories for installed apps, groups, TV inputs, Watch Next, wallpapers, weather and settings
+- Repositories for installed apps, groups, TV inputs, Watch Next, wallpapers, weather, TMDB and settings
 - Local settings persistence and JSON backup and restore
 
 **System integration**
@@ -88,7 +89,7 @@ Works on Android TV and Google TV. On Fire TV it runs as an app, but Fire OS doe
 
 **Uses the platform's own signals.** Continue Watching combines the system Watch Next channel with active media sessions, so it works with streaming apps that publish to Android TV without depending on any one of them.
 
-**Privacy by design.** No account, no analytics and no server of its own. It only connects to GitHub to check for updates and, if weather is on, to Open-Meteo for the forecast. The parental PIN is never stored in plain text, and the media listener reads only what apps announce as playing, never notification content.
+**Privacy by design.** No account, no analytics and no server of its own. It only connects to GitHub to check for updates, to Open-Meteo for the forecast if weather is on, and to TMDB with your own key if Cinema or the TMDB wallpaper is on. The parental PIN is never stored in plain text, and the media listener reads only what apps announce as playing, never notification content.
 
 **Designed before it was built.** The design system, every home layout, the settings, the tile menu and the empty and error states were mocked up and refined first, then built to match.
 
@@ -99,3 +100,5 @@ Works on Android TV and Google TV. On Fire TV it runs as an app, but Fire OS doe
 Designed and built by **Matt**.
 
 [Profile](https://github.com/dracxt)
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
